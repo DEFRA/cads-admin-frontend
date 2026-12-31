@@ -34,7 +34,7 @@ describe('#executeDbAdminCommand', () => {
 
     expect(createApiClient).toHaveBeenCalledWith(request, 'https://cds.example')
     expect(client.post).toHaveBeenCalledWith(
-      '/api/v1/systemadmin/db-admin-execute-command',
+      '/api/v1/cads/systemadmin/dbadmin/execute-command',
       { command: 'sessions_by_state' }
     )
   })
@@ -45,7 +45,7 @@ describe('#executeDbAdminCommand', () => {
     await executeDbAdminCommand(request, 'cancel_query', { pid: 12345 })
 
     expect(client.post).toHaveBeenCalledWith(
-      '/api/v1/systemadmin/db-admin-execute-command',
+      '/api/v1/cads/systemadmin/dbadmin/execute-command',
       { command: 'cancel_query', args: { pid: 12345 } }
     )
   })
