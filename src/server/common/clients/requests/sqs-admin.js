@@ -23,9 +23,9 @@ function cadsBridgeClient(request) {
 }
 
 function resolveClient(request, clientName) {
-  if (clientName === cadsCdsClientSlug) return cadsCdsClient(request)
-  if (clientName === cadsBridgeClientSlug) return cadsBridgeClient(request)
-  throw Boom.notFound(`Unknown SQS client: ${clientName}`)
+  return clientName === cadsCdsClientSlug
+    ? cadsCdsClient(request)
+    : cadsBridgeClient(request)
 }
 
 export async function listQueues(request) {
