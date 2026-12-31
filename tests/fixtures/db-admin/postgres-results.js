@@ -1,4 +1,4 @@
-// Results in the shape returned by POST /api/v1/systemadmin/db-admin-execute-command,
+// Results in the shape returned by POST /api/v1/cads/systemadmin/dbadmin/execute-command,
 // using the sample data from the LANI-651 layout skeleton
 export const postgresResults = {
   sessions_by_state: [

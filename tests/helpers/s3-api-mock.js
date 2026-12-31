@@ -46,7 +46,9 @@ export function mockStorageApi(routes) {
 }
 
 export const storagePaths = {
-  buckets: '/api/v1/storage/s3/buckets',
-  objects: (clientName) => `/api/v1/storage/s3/buckets/${clientName}/objects`,
-  rows: (clientName) => `/api/v1/storage/s3/buckets/${clientName}/object/rows`
+  buckets: '/api/v1/cads/storage/s3/buckets',
+  objects: (clientName) =>
+    `/api/v1/cads/storage/s3/buckets/${clientName}/objects`,
+  rows: (clientName) =>
+    `/api/v1/cads/storage/s3/buckets/${clientName}/object/rows`
 }

@@ -45,7 +45,7 @@ describe('#db-admin-cts-import requests', () => {
 
     expect(createApiClient).toHaveBeenCalledWith(request, 'https://cds.example')
     expect(client.post).toHaveBeenCalledWith(
-      '/api/v1/systemadmin/db-admin-cts-import',
+      '/api/v1/cads/systemadmin/dbadmin/cts-import',
       { command: 'runs' }
     )
   })
@@ -65,7 +65,7 @@ describe('#db-admin-cts-import requests', () => {
     })
 
     expect(client.post).toHaveBeenCalledWith(
-      '/api/v1/systemadmin/db-admin-cts-import',
+      '/api/v1/cads/systemadmin/dbadmin/cts-import',
       { command: 'plan', args: { run_id: 7 } }
     )
   })

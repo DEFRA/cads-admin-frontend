@@ -19,7 +19,7 @@ vi.mock('../../auth/auth-required.js', () => ({
   authRequired: vi.fn((_req, h) => h.continue)
 }))
 
-const commandPath = '/api/v1/systemadmin/db-admin-execute-command'
+const commandPath = '/api/v1/cads/systemadmin/dbadmin/execute-command'
 
 /**
  * Routes the mocked fetch by the posted command. Commands without an

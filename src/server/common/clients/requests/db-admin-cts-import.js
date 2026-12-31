@@ -2,7 +2,7 @@ import { createApiClient } from '../api-client.js'
 import { getConfig } from '../../../../config/config.js'
 
 // CTS parallel import monitoring endpoints in cads-data-service (CDS)
-const basePath = '/api/v1/systemadmin/db-admin-cts-import'
+const basePath = '/api/v1/cads/systemadmin/dbadmin/cts-import'
 
 function cdsClient(request) {
   return createApiClient(request, getConfig().get('cadsCdsBackendUrl'))

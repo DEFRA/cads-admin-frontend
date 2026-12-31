@@ -148,7 +148,9 @@ describe('DB Monitoring access with the OIDC mock', () => {
 
       expect(cds.calls.length).toBeGreaterThan(0)
       for (const call of cds.calls) {
-        expect(call.path).toBe('/api/v1/systemadmin/db-admin-execute-command')
+        expect(call.path).toBe(
+          '/api/v1/cads/systemadmin/dbadmin/execute-command'
+        )
         expect(scopesOf(call.auth)).toContain('admin.db.execute')
       }
     })
