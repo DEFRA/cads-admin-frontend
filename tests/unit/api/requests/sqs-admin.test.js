@@ -128,11 +128,11 @@ describe('#sqs-admin requests', () => {
 
       expect(cdsClient.get).toHaveBeenNthCalledWith(
         1,
-        '/api/v1/systemadmin/sqs/queues/queue-1/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/queue-1/metrics'
       )
       expect(cdsClient.get).toHaveBeenNthCalledWith(
         2,
-        '/api/v1/systemadmin/sqs/queues/queue-1/dlq/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/queue-1/dlq/metrics'
       )
       expect(bridgeClient.get).not.toHaveBeenCalled()
       expect(queueMetrics).toEqual({ messagesAvailable: 5 })
@@ -152,11 +152,11 @@ describe('#sqs-admin requests', () => {
 
       expect(bridgeClient.get).toHaveBeenNthCalledWith(
         1,
-        '/api/v1/systemadmin/sqs/queues/queue-2/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/queue-2/metrics'
       )
       expect(bridgeClient.get).toHaveBeenNthCalledWith(
         2,
-        '/api/v1/systemadmin/sqs/queues/queue-2/dlq/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/queue-2/dlq/metrics'
       )
       expect(cdsClient.get).not.toHaveBeenCalled()
       expect(queueMetrics).toEqual({ messagesAvailable: 2 })

@@ -2,7 +2,7 @@ import { createApiClient } from '../api-client.js'
 import { getConfig } from '../../../../config/config.js'
 
 // Read-only storage management endpoints in cads-data-service (CDS)
-const basePath = '/api/v1/storage/s3'
+const basePath = '/api/v1/cads/storage/s3'
 
 function cdsClient(request) {
   return createApiClient(request, getConfig().get('cadsCdsBackendUrl'))

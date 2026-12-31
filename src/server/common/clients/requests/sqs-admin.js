@@ -4,7 +4,7 @@ import { statusCodes } from '../../constants/status-codes.js'
 import Boom from '@hapi/boom'
 
 // Read-only queue management endpoints in cads-data-service and cads-bridge
-const basePath = '/api/v1/systemadmin/sqs'
+const basePath = '/api/v1/cads/systemadmin/sqs'
 const cadsBridgeClientName = 'CADS Bridge'
 const cadsBridgeClientSlug = 'cads-bridge'
 const cadsCdsClientName = 'CADS Data Service'

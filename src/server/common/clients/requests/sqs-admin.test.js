@@ -136,11 +136,11 @@ describe('#sqs-admin requests', () => {
       )
       expect(client.get).toHaveBeenNthCalledWith(
         1,
-        '/api/v1/systemadmin/sqs/queues/test-queue/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/metrics'
       )
       expect(client.get).toHaveBeenNthCalledWith(
         2,
-        '/api/v1/systemadmin/sqs/queues/test-queue/dlq/metrics'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/dlq/metrics'
       )
     })
 
@@ -174,7 +174,7 @@ describe('#sqs-admin requests', () => {
       await getQueueMessages(request, 'cads-cds', 'test-queue', 'dlq', 5)
 
       expect(client.get).toHaveBeenCalledWith(
-        '/api/v1/systemadmin/sqs/queues/test-queue/dlq/messages?maxMessages=5'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/dlq/messages?maxMessages=5'
       )
     })
 
@@ -194,7 +194,7 @@ describe('#sqs-admin requests', () => {
         'https://bridge.example'
       )
       expect(client.get).toHaveBeenCalledWith(
-        '/api/v1/systemadmin/sqs/queues/test-queue/messages?maxMessages=10'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/messages?maxMessages=10'
       )
     })
 
@@ -223,7 +223,7 @@ describe('#sqs-admin requests', () => {
         'https://cds.example'
       )
       expect(client.post).toHaveBeenCalledWith(
-        '/api/v1/systemadmin/sqs/queues/test-queue/dlq/replay',
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/dlq/replay',
         { BatchSize: 10 }
       )
     })
@@ -280,7 +280,7 @@ describe('#sqs-admin requests', () => {
         'https://cds.example'
       )
       expect(client.post).toHaveBeenCalledWith(
-        '/api/v1/systemadmin/sqs/queues/test-queue/dlq/replay/message-1'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/dlq/replay/message-1'
       )
     })
 
@@ -300,7 +300,7 @@ describe('#sqs-admin requests', () => {
         'https://bridge.example'
       )
       expect(client.post).toHaveBeenCalledWith(
-        '/api/v1/systemadmin/sqs/queues/test-queue/dlq/replay/message-2'
+        '/api/v1/cads/systemadmin/sqs/queues/test-queue/dlq/replay/message-2'
       )
     })
 
