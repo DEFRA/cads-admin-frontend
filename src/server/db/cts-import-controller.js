@@ -10,19 +10,26 @@ import {
   formatDateTime
 } from './helpers/cts-import-commands.js'
 import { describeCtsImportError } from './helpers/errors.js'
+import { buildDbMonitoringSubNavigation } from './helpers/sub-navigation.js'
+import { ctsImportPath, dbMonitoringPath, monitoringPath } from './paths.js'
 
-export const ctsImportPath = '/dashboard/monitoring/db/cts-import'
+export { ctsImportPath }
 
 const pageTitle = 'CTS Parallel Import Monitoring'
 
 const breadcrumbs = [
   { text: 'Dashboard', href: '/dashboard' },
-  { text: 'Monitoring', href: '/dashboard/monitoring' },
-  { text: 'DB', href: '/dashboard/monitoring/db' },
+  { text: 'Monitoring', href: monitoringPath },
+  { text: 'DB', href: dbMonitoringPath },
   { text: pageTitle }
 ]
 
 const runIdPattern = /^[1-9]\d*$/
+
+function buildCtsImportHref(query) {
+  const search = new URLSearchParams(query).toString()
+  return search ? `${ctsImportPath}?${search}` : ctsImportPath
+}
 
 function validate(query) {
   const errors = {}
@@ -58,9 +65,22 @@ function logFailure(request, error, statusCode) {
   }
 }
 
+function getBaseQuery(query) {
+  const baseQuery = { ...query }
+  delete baseQuery['full-table']
+  return baseQuery
+}
+
 export const ctsImportController = {
   async handler(request, h) {
     const query = request.query
+    const fullTable = query['full-table'] === 'true'
+    const baseQuery = getBaseQuery(query)
+    const backHref = buildCtsImportHref(baseQuery)
+    const fullTableHref = buildCtsImportHref({
+      ...baseQuery,
+      'full-table': 'true'
+    })
     const submitted = query.runId !== undefined || query.command !== undefined
     const fieldErrors = submitted ? validate(query) : {}
     const shouldRunCommand = submitted && !Object.keys(fieldErrors).length
@@ -88,7 +108,6 @@ export const ctsImportController = {
     const runs = runsOutcome.status === 'fulfilled' ? runsOutcome.value : []
     const selectedRunId = query.runId ?? String(runs[0]?.runId ?? '')
     const selectedCommand = query.command ?? ctsImportCommands[0].value
-
     const errorList = [
       ...Object.entries(fieldErrors).map(([field, text]) => ({
         text,
@@ -96,7 +115,6 @@ export const ctsImportController = {
       })),
       ...(errorMessage ? [{ text: errorMessage }] : [])
     ]
-
     const result =
       commandOutcome.status === 'fulfilled' && commandOutcome.value
         ? {
@@ -105,19 +123,30 @@ export const ctsImportController = {
           }
         : null
 
+    if (fullTable && result?.rows?.length) {
+      return h
+        .view('db/cts-import-full', {
+          pageTitle,
+          viewModel: { result, backHref }
+        })
+        .code(statusCode)
+    }
+
     return h
       .view('db/cts-import', {
         pageTitle: errorList.length ? `Error: ${pageTitle}` : pageTitle,
         heading: pageTitle,
         breadcrumbs,
         viewModel: {
+          subNavigation: buildDbMonitoringSubNavigation(request),
           formAction: ctsImportPath,
           runsLoaded: runsOutcome.status === 'fulfilled',
           runItems: runItems(runs, selectedRunId),
           commandItems: commandItems(selectedCommand),
           fieldErrors,
           errorList,
-          result
+          result,
+          fullTableHref
         }
       })
       .code(
