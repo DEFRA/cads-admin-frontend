@@ -92,7 +92,6 @@ async function callApi(
     const response = await fetch(url, {
       ...options,
       headers,
-      dispatcher: null,
       signal: AbortSignal.timeout(timeoutMs)
     })
 
